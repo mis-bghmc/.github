@@ -27,6 +27,16 @@ Use this workflow for reviews on `mis-bghmc` repositories and other repositories
 6. Check all earlier actionable findings, author replies, latest commits, and changes since the prior reviewed SHA. Verify whether each finding is fixed, still valid, obsolete, or explicitly out of scope.
 7. Before finalizing, re-check the current head SHA and review state so the verdict applies to the latest code. If the head changed materially, inspect the new delta.
 
+## End-to-end execution and evidence recovery
+
+- A direct review/re-review request or confirmation of a scan queue authorizes the entire assessment, formal submission, and posted-state verification. Continue without asking the user to confirm, continue, complete, or post again.
+- Treat truncated, oversized, or transiently failed retrieval as a recoverable technical issue, not a reason to stop. Automatically retry with smaller paginated file batches, individual file patches, base/head file reads, commit comparisons, or other available authorized retrieval methods. Track inspected files against the changed-file inventory; do not silently omit files.
+- For re-reviews, reuse verified prior coverage when the reviewed SHA is known, inspect the complete intervening delta and affected dependencies, and revisit all unresolved findings. For release promotion PRs, verify gate provenance, gated SHA/tree equivalence, promotion-only changes, prior review coverage, remaining unreviewed changes, and deployment risks; reuse substantiated prior evidence rather than unnecessarily repeating identical reviews.
+- Accept credible manual testing and author-provided test evidence proportionate to the risk; clearly distinguish reported results from independently observed results. Missing or pending CI alone is not a failure or an automatic blocker. Do not demand unrelated tests, optional improvements, or redundant sign-offs.
+- Continue through submission and verification in the same request whenever technically possible. Do not defer work merely because a PR is large or a first retrieval attempt failed. Never invent a verdict or claim unperformed work.
+- Stop only when a material evidence gap or actual technical/permission limitation remains after reasonable recovery attempts. Identify the exact missing files, criteria, checks, or submission state; the failed retrieval methods and errors; what was verified; and why the gap prevents a defensible verdict. Distinguish a technical blocker from a code defect. Do not ask for redundant authorization; request user input only if it can actually resolve the blocker.
+- When reviewing multiple PRs, continue with the others if one is blocked, and report each independently.
+
 ## Classify findings
 
 For each finding give a file/line or relevant code location, observable failure scenario, impact, and smallest reasonable remediation. Distinguish:
