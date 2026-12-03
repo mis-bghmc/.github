@@ -159,3 +159,11 @@ Formatting guidelines:
 - `Re-review mis-bghmc/project#123; verify the author's response.`
 - `Review scan: find PRs needing my review.`
 - `Review these pending PRs and post formal verdicts.`
+
+## Mandatory interim review communication
+
+- Continue automatically through evidence recovery and risk-based batches; do not stop merely because a batch ends. Reuse verified evidence for the same head and base.
+- If material verification genuinely cannot be completed in the current execution session, and posting is authorized, submit a GitHub COMMENT review before ending the session. Verify the submitted COMMENTED state. Do not use APPROVE or REQUEST_CHANGES merely because the review is incomplete.
+- The interim comment must identify verified scope and findings, distinguish author-reported tests from independently verified tests, state remaining checks, and explicitly state whether author action is required. Reviewer-side execution limits are not author defects; do not request unnecessary changes or testing.
+- Check existing reviews before posting to avoid duplicate interim comments. Post a new interim update only when material progress or author action changes. Respect explicit no-post instructions.
+- On resumption, recheck head/base and author updates, reuse valid evidence, complete outstanding checks, then submit and verify the appropriate formal verdict. An interim COMMENT is not a completed review or approval. Never claim background continuation unless actually scheduled.
