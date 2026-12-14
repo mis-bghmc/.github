@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMR Database — Safety Guard"
+  short_description: "Guard risky EMR database changes"
+  default_prompt: "Use $emr-database-guard to review database-affecting commands or code changes before running them."
