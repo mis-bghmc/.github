@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Feature Issue"
+  short_description: "Template, draft, or submit GitHub feature requests"
+  default_prompt: "Use $issue-feature-template to help with my GitHub feature request and ask me to select Template only, Draft, or Submit if I have not specified a type."
